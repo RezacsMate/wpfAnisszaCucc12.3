@@ -1,0 +1,92 @@
+﻿<Window x:Class="wpfAnisszaCucc12._3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpfAnisszaCucc12._3"
+        mc:Ignorable="d"
+        Title="Mini szövegszerkesztő" Height="750" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="FormattedTextStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="{Binding TextWeight}" />
+            <Setter Property="Text" Value="{Binding DisplayText}" />
+            <Setter Property="FontStyle" Value="{Binding TextStyle}" />
+            <Setter Property="TextDecorations" Value="{Binding TextDecoration}" />
+            <Setter Property="Background" Value="{Binding BackgroundColor}" />
+            <Setter Property="Foreground" Value="{Binding ForegroundColor}" />
+            <Setter Property="FontSize" Value="{Binding FontSize}" />
+        </Style>
+
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="15">
+            <Label Content="Szövegszerkesztő" />
+            <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" />
+            <CheckBox Content="Félkövér" IsChecked="{Binding IsBold}" />
+            <CheckBox Content="Nagybetűs" IsChecked="{Binding IsUpperCase}" />
+            <CheckBox Content="Dőlt" IsChecked="{Binding IsItalic}" />
+            <CheckBox Content="Aláhúzott" IsChecked="{Binding IsUnderline}" />
+            <Label Content="Formázott szöveg" />
+            <TextBlock Text="{Binding Text}" TextWrapping="Wrap"
+                       Style="{StaticResource FormattedTextStyle}" />
+                    <ComboBox SelectedValue="{Binding BackgroundColor}" SelectedValuePath="Content">
+                        <ComboBoxItem Content="White" />
+                        <ComboBoxItem Content="LightGray" />
+                        <ComboBoxItem Content="LightBlue" />
+                        <ComboBoxItem Content="LightGreen" />
+                        <ComboBoxItem Content="LightYellow" />
+            </ComboBox>
+            <ComboBox SelectedValue="{Binding ForegroundColor}" SelectedValuePath="Content">
+                <ComboBoxItem Content="Black" />
+
+                <ComboBoxItem Content="White" />
+                <ComboBoxItem Content="LightGray" />
+                <ComboBoxItem Content="LightBlue" />
+                <ComboBoxItem Content="LightGreen" />
+                <ComboBoxItem Content="LightYellow" />
+            </ComboBox>
+            <Slider Value="{Binding FontSize}" Minimum="8" Maximum="72" TickFrequency="1" IsSnapToTickEnabled="True"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Margin="15">
+            <Label Content="Aktuális értékek" />
+            <Separator />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Content="Félkövér:" />
+                <Label Grid.Row="0" Grid.Column="1" Content="{Binding IsBold}" />
+                <Label Grid.Row="1" Content="Nagybetűs:" />
+                <Label Grid.Row="1" Grid.Column="1" Content="{Binding IsUpperCase}" />
+                <Label Grid.Row="2" Content="Dőlt:" />
+                <Label Grid.Row="2" Grid.Column="1" Content="{Binding IsItalic}" />
+                <Label Grid.Row="3" Content="Aláhúzott:" />
+                <Label Grid.Row="3" Grid.Column="1" Content="{Binding IsUnderline}" />
+                <Label Grid.Row="4" Content="Háttérszín:" />
+                <Label Grid.Row="4" Grid.Column="1" Content="{Binding BackgroundColor}" />
+                <Label Grid.Row="5" Content="Betűszín:" />
+                <Label Grid.Row="5" Grid.Column="1" Content="{Binding ForegroundColor}" />
+                <Label Grid.Row="6" Grid.Column="1" Content="{Binding FontSize}" />
+                <Label Grid.Row="7" Grid.Column="1" Content="{Binding TextLength}" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>
